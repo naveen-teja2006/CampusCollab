@@ -1,6 +1,6 @@
 
 import React from 'react';
-import "../styles/splashScreen.css";
+import "../styles/SplashScreen.css";
 
 function SplashScreen() {
     return (

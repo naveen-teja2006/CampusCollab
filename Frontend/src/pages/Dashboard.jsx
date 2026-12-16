@@ -23,7 +23,7 @@ import {
     AlertCircle
 } from "lucide-react";
 
-import "../styles/dashboard.css";
+import "../styles/Dashboard.css";
 
 function Dashboard() {
     const navigate = useNavigate();
