@@ -1,4 +1,4 @@
-
+/* 
 .team-members-page {
     min-height: 100vh;
     padding: 35px;
@@ -311,4 +311,91 @@
     .team-members-grid {
         grid-template-columns: 1fr;
     }
+} */
+
+
+
+
+
+.under-development {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #f5f7fb;
+}
+
+.development-card {
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    padding: 55px 35px;
+    background: white;
+    border-radius: 22px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+}
+
+.development-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    color: #635bdb;
+    background: #eeedff;
+}
+
+.development-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #f0efff;
+    color: #635bdb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.development-card h1 {
+    margin: 22px 0 12px;
+    color: #20243a;
+    font-size: 30px;
+}
+
+.development-card p {
+    color: #74798b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.development-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin: 25px 0;
+    color: #e69a27;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.development-card button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #635bdb;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.development-card button:hover {
+    background: #5148c5;
 }
