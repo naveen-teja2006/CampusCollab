@@ -26,6 +26,11 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/projects", projectRoutes);
 
 app.use("/api/project-applications", projectApplicationRoutes);
+
+
+app.get("/", (req, res) => {
+    res.send("Campus Collab API is running successfully!");
+});
 // Start server
 const PORT = process.env.DB_PORT || 3000;
 
