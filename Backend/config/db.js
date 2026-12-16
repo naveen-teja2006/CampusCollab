@@ -1,0 +1,26 @@
+
+const dotenv = require("dotenv");
+dotenv.config();
+
+const mysql2 = require("mysql2");
+
+const db = mysql2.createPool({
+    host: "localhost",
+    user: process.env.DB_USER,
+    password: process.env.DB_PASS,
+    database: process.env.DB_NAME,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+}).promise();
+
+db.getConnection()
+    .then(connection => {
+        console.log("Database Connected Successfully...");
+        connection.release();
+    })
+    .catch(error => {
+        console.error("Database Connection Error:", error.message);
+    });
+
+module.exports = db;

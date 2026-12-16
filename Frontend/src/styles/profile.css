@@ -1,0 +1,180 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-page {
+    min-height: 100vh;
+    padding: 55px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 119, 255, 0.2), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(0, 195, 255, 0.15), transparent 35%),
+        linear-gradient(135deg, #020617, #071a3d, #0a2550);
+}
+
+/* Profile Header */
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-header h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(0, 140, 255, 0.5);
+}
+
+.profile-header p {
+    color: #a9c5e8;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Profile Form */
+.profile-page form {
+    width: 100%;
+    max-width: 600px;
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    background: rgba(10, 25, 55, 0.78);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 18px;
+
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Form Groups */
+.profile-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.profile-page label {
+    color: #dbeafe;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Inputs and Select */
+.profile-page input,
+.profile-page select,
+.profile-page textarea {
+    width: 100%;
+    padding: 13px 15px;
+
+    color: #ffffff;
+    background: rgba(2, 12, 35, 0.85);
+
+    border: 1px solid #29466f;
+    border-radius: 9px;
+    outline: none;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    transition: 0.3s ease;
+}
+
+.profile-page input::placeholder,
+.profile-page textarea::placeholder {
+    color: #7189a9;
+}
+
+.profile-page input:focus,
+.profile-page select:focus,
+.profile-page textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.13),
+                0 0 15px rgba(0, 140, 255, 0.15);
+}
+
+/* Select Options */
+.profile-page select {
+    cursor: pointer;
+}
+
+.profile-page select option {
+    background: #071a3d;
+    color: white;
+}
+
+/* Textarea */
+.profile-page textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* Submit Button */
+.profile-page button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(110deg, #2563eb, #0284c7, #06b6d4);
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profile-page button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 153, 255, 0.35);
+}
+
+.profile-page button:active {
+    transform: scale(0.98);
+}
+
+/* Response Message */
+.profile-page form p {
+    color: #7dd3fc;
+    text-align: center;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .profile-page {
+        padding: 35px 15px;
+    }
+
+    .profile-header h1 {
+        font-size: 28px;
+    }
+
+    .profile-header p {
+        font-size: 13px;
+    }
+
+    .profile-page form {
+        padding: 23px 18px;
+        gap: 18px;
+    }
+}

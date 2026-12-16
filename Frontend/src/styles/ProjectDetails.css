@@ -1,0 +1,135 @@
+.project-details-page{
+    min-height:100vh;
+    width:100%;
+    padding :40px 8%;
+    background:#080f25;
+    color:#f1f5f9;
+    font-family:"Inter",sans-serif;
+    box-sizing:border-box;
+}
+.project-details-to-projects-btn{
+    color:white;
+    background:rgba(59,130,246,0.12);;
+    font-size:14px;
+    font-weight:bold;
+    border:0px solid;
+    border-radius:5px;
+    padding:10px;
+    transition:all 0.5s linear;
+    margin-bottom:10px;
+}
+.project-details-to-projects-btn:hover{
+    background:blue;
+}
+.each-project-description{
+    line-height:2em;
+    font-size:15px;
+    color:rgb(143, 143, 143);
+}
+.each-project-detail{
+    justify-self: center;
+    border:1px solid rgba(59, 131, 246, 0.322);
+    padding:40px;
+    width:100%;
+    max-width:900px;
+    border-radius:5px;
+    background:rgba(17, 58, 124, 0.1);
+}
+
+@media(max-width:600px){
+    .each-project-detail{
+        width:100%;
+        max-width:100%;
+        padding:6px;
+    }
+}
+.each-project-status{
+    float:right;
+    background:rgb(24, 107, 24,0.5);
+    border-radius:5px;
+    border:0px solid;
+    padding:5px;
+}
+
+.project-required-skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:12px;
+}
+.skill-tag{
+    font-family:"Inter",sans-serif;
+    padding:8px;
+    background:rgba(59,130,246,0.12);
+    border-radius:5px;
+    font-size:12px;
+    box-shadow:0px 0px 5px 0px rgba(59,130,246,0.6);
+}
+
+.project-tech-stack-skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:12px;
+}
+
+.tech_stack-skill-tag{
+    font-family:"Inter",sans-serif;
+    padding:8px;
+    background:rgba(59,130,246,0.12);
+    border-radius:5px;
+    font-size:12px;
+    box-shadow:0px 0px 5px 0px rgba(59,130,246,0.6);
+}
+
+.project-team-members{
+    margin-top:20px;
+}
+
+.join-the-project-btn{
+      color:white;
+    background:rgba(18, 95, 219, 0.685);;
+    font-size:14px;
+    font-weight:bold;
+    border:0px solid;
+    border-radius:5px;
+    padding:10px;
+    transition:all 0.5s linear;
+    margin-bottom:10px;
+    /* display:flex;
+    justify-self:center;
+     text-align:center; */
+     margin-top:10px;
+     transition:all 0.6s linear;
+}
+.join-the-project-btn:hover{
+    scale:1.1;
+    cursor:pointer;
+}
+
+
+.application-success-message {
+    margin-top: 18px;
+    padding: 12px 15px;
+    background: #e8f8ee;
+    color: #16834d;
+    border: 1px solid #b8ebca;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.application-error-message {
+    margin-top: 18px;
+    padding: 12px 15px;
+    background: rgba(97, 0, 0, 0.5);
+    color: #d93636;
+    border: 0px solid #ffcaca;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.join-the-project-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

@@ -1,0 +1,81 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.splash-screen-section {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #020617,
+        #071a3d,
+        #0c2d5e
+    );
+
+    z-index: 9999;
+}
+
+/* Logo */
+.splash-screen-logo {
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Segoe UI', sans-serif;
+    font-size: clamp(38px, 8vw, 75px);
+    font-weight: 800;
+    letter-spacing: -2px;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.splash-screen-logo span {
+    color: #38bdf8;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
+}
+
+/* Loader */
+.splash-screen-loading {
+    width: 45px;
+    height: 45px;
+
+    border: 3px solid rgba(255,255,255,0.15);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+
+    animation: load 0.8s linear infinite;
+}
+
+/* Animations */
+@keyframes load {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px rgba(56,189,248,0.3);
+    }
+
+    to {
+        text-shadow: 0 0 25px rgba(56,189,248,0.7);
+    }
+}
