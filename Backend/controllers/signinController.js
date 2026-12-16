@@ -1,4 +1,4 @@
-let signInModel = require("../models/signinModel.js");
+let signInModel = require("../models/signInModel.js");
 let profileModel = require("../models/profileModel.js");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
