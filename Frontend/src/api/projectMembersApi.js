@@ -1,6 +1,6 @@
 import axios from "axios";
-
-const API_URL = "http://localhost:3000/api";
+import API_BASE_URL from "./api";
+const API_URL = API_BASE_URL;
 
 export const getProjectMembers = async (projectId) => {
     const token = localStorage.getItem("userToken");

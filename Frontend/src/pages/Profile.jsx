@@ -36,7 +36,7 @@ function Profile() {
             const token = localStorage.getItem("userToken");
 
             const response = await axios.post(
-                "http://localhost:3000/api/create-profile",
+                "https://campus-collab-backend-gtph.onrender.com/api/create-profile",
                 {
                     college_name: formData.collegeName,
                     department: formData.department,

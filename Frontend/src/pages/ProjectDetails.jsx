@@ -22,7 +22,7 @@ function ProjectDetails() {
         const fetchProject = async () => {
             try {
                 const response = await axios.get(
-                    `http://localhost:3000/api/projects/${id}`
+                    `https://campus-collab-backend-gtph.onrender.com/api/projects/${id}`
                 );
 
                 setProject(response.data.project);
@@ -51,7 +51,7 @@ function ProjectDetails() {
             const token = localStorage.getItem("userToken");
 
             const response = await axios.post(
-                `http://localhost:3000/api/project-applications/apply/${id}`,
+                `https://campus-collab-backend-gtph.onrender.com/api/project-applications/apply/${id}`,
                 {},
                 {
                     headers: {

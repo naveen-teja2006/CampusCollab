@@ -33,7 +33,7 @@ function MyProfile() {
                 }
 
                 const response = await axios.get(
-                    "http://localhost:3000/api/profile/me",
+                    "https://campus-collab-backend-gtph.onrender.com/api/profile/me",
                     {
                         headers: {
                             Authorization: `Bearer ${token}`

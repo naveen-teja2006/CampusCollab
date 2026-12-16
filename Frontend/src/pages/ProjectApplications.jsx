@@ -20,7 +20,7 @@ import {
 
 import "../styles/projectApplications.css";
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://campus-collab-backend-gtph.onrender.com/api";
 
 function ProjectApplications() {
     const { projectId } = useParams();

@@ -20,7 +20,7 @@ function Register() {
   // Register The User
   async function addUser(formData) {
     try {
-      let response = await fetch("http://localhost:3000/api/register", {
+      let response = await fetch("https://campus-collab-backend-gtph.onrender.com/api/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

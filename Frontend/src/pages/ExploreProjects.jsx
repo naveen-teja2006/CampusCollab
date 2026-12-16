@@ -17,7 +17,7 @@ import {
 
 import "../styles/ExploreProjects.css";
 
-const API_URL = "http://localhost:3000/api/projects";
+const API_URL = "https://campus-collab-backend-gtph.onrender.com/api/projects";
 
 function ExploreProjects() {
     const navigate = useNavigate();

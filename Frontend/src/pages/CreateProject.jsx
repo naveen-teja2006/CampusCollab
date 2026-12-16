@@ -13,7 +13,7 @@ import {
     AlertCircle,
     Loader2
 } from "lucide-react";
-
+import API_BASE_URL from "../api/api";
 import "../styles/createProject.css";
 
 function CreateProject() {
@@ -78,7 +78,7 @@ function CreateProject() {
             setLoading(true);
 
             const response = await axios.post(
-                "http://localhost:3000/api/projects",
+                `${API_BASE_URL}/projects`  ,
                 {
                     ...projectData,
                     max_team_size: Number(projectData.max_team_size)

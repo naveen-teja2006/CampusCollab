@@ -24,7 +24,7 @@ import {
 import "../styles/MyApplications.css";
 
 const API_URL =
-    "http://localhost:3000/api/project-applications/my-applications";
+    "https://campus-collab-backend-gtph.onrender.com/api/project-applications/my-applications";
 
 function MyApplications() {
     const navigate = useNavigate();

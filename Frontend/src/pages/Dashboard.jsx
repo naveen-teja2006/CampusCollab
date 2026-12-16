@@ -65,22 +65,22 @@ function Dashboard() {
             try {
                 const results = await Promise.allSettled([
                     axios.get(
-                        "http://localhost:3000/api/profile/me",
+                        "https://campus-collab-backend-gtph.onrender.com/api/profile/me",
                         config
                     ),
 
                     axios.get(
-                        "http://localhost:3000/api/projects/my-projects",
+                        "https://campus-collab-backend-gtph.onrender.com/api/projects/my-projects",
                         config
                     ),
 
                     axios.get(
-                        "http://localhost:3000/api/project-applications/my-applications",
+                        "https://campus-collab-backend-gtph.onrender.com/api/project-applications/my-applications",
                         config
                     ),
 
                     axios.get(
-                        "http://localhost:3000/api/project-applications/owner/application-count",
+                        "https://campus-collab-backend-gtph.onrender.com/api/project-applications/owner/application-count",
                         config
                     )
                 ]);
