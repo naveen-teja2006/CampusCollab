@@ -321,7 +321,7 @@ function TeamMembers() {
                     <span>Feature Under Development</span>
                 </div>
 
-                <button onClick={() => navigate("/home")}>
+                <button onClick={() => navigate("/dashboard")}>
                     <ArrowLeft size={17} />
                     Back to Dashboard
                 </button>
