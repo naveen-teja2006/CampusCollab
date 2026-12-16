@@ -44,7 +44,7 @@ function Dashboard() {
 
 
     const handleTeamMembersNavigation = () => {
-        navigate(`/projects`);
+        navigate(`/teammembers`);
     };
     // Fetch dashboard information
     useEffect(() => {

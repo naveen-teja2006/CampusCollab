@@ -52,7 +52,7 @@ function App() {
               element={<ProjectApplications />}
             />
             <Route
-              path="/projects/:projectId/members"
+              path="/teammembers"
               element={<TeamMembers />}
             />
           </Routes>
