@@ -14,7 +14,7 @@ const signInRoutes = require("./routes/signInRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const projectRoutes = require("./routes/projectRoutes");
 const projectApplicationRoutes =
-    require("./routes/ProjectApplicationRoutes");
+    require("./routes/projectApplicationRoutes");
 
 // Route mounting
 app.use("/api/register", registerRoutes);
