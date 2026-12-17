@@ -119,7 +119,7 @@ function Profile() {
                         onChange={handleInputChanges}
                         placeholder="Tell us about yourself..."
                         rows="4"
-                    />
+                    required/>
                 </div>
 
                 <div className="form-group">
@@ -129,7 +129,7 @@ function Profile() {
                         name="githubUrl"
                         value={formData.githubUrl}
                         onChange={handleInputChanges}
-                    />
+                    required/>
                 </div>
 
                 <div className="form-group">
@@ -139,7 +139,7 @@ function Profile() {
                         name="linkedinUrl"
                         value={formData.linkedinUrl}
                         onChange={handleInputChanges}
-                    />
+                     required/>
                 </div>
 
                 <button type="submit">Complete Profile</button>
