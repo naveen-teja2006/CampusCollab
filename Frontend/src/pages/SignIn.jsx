@@ -81,7 +81,7 @@ function SignIn() {
             {loader ? (
               <>
                 <span className="spinner"></span>
-              </>) : <span className='sign-In-Btn'>Register</span>}
+              </>) : <span className='sign-In-Btn'>Sign In</span>}
           </button>
           <span className='register-here-link'>Or Don't Have Account ? <Link to="/register">Register Here</Link></span>
           {message.length > 0 && (
