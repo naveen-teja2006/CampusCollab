@@ -29,5 +29,4 @@ db.getConnection()
     .catch(error => {
         console.error("Database Connection Error:", error.message);
     });
-
 module.exports = db;

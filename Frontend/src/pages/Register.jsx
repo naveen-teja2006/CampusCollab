@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 function Register() {
   let [formData, setFormData] = useState({ username: "", email: "", password: "" });
   const { username, email, password } = formData;
+  let [loader, setLoader] = React.useState(false);
   let [error, setError] = useState("");
   let navigate = useNavigate();
   // Handle The Register Form Submission
@@ -20,6 +21,7 @@ function Register() {
   // Register The User
   async function addUser(formData) {
     try {
+      setLoader(true);
       let response = await fetch("https://campus-collab-backend-gtph.onrender.com/api/register", {
         method: "POST",
         headers: {
@@ -38,6 +40,11 @@ function Register() {
       navigate("/signin");
     } catch (error) {
       setError("Internal Server Error");
+      return;
+    }
+    finally {
+      setLoader(false);
+      return;
     }
   }
   return (
@@ -60,8 +67,19 @@ function Register() {
             <input type="password" placeholder="Enter Your Password Here..." value={formData.password} name="password" id="password" onChange={(e) =>
               setFormData({ ...formData, [e.target.name]: e.target.value })} />
           </div>
-
-          <button type="submit" className='sign-In-Btn'>Register</button>
+          {/* <button type="submit" disabled={loader}>
+            {loader ? (
+              <>
+                <span className="spinner"></span> <span> Sending Mail...</span>
+              </>
+            ) : "Send Mail"}
+          </button> */}
+          <button type="submit" disabled={loader}>
+            {loader ? (
+              <>
+                <span className="spinner"></span>
+              </>) : <span className='sign-In-Btn'>Register</span>}
+          </button>
           <span className='register-here-link'>Or If You Have An Account ? <Link to="/signin">Sign In</Link></span>
           <h3 className='error-message'>{error}</h3>
         </form>

@@ -1,0 +1,132 @@
+# Campus Collab
+
+Campus Collab is a full-stack web application designed to help students discover projects, collaborate with other students, and build teams based on their interests and skills.
+
+The platform allows students to create projects, explore available opportunities, apply to join projects, and manage team applications.
+
+## Key Features
+
+- **User Authentication:** Secure user registration and login using JWT authentication.
+- **Student Profiles:** Manage student profile information.
+- **Project Management:** Create, explore, and manage projects.
+- **Project Applications:** Students can apply to join projects.
+- **Application Management:** Project owners can view, accept, or reject applications.
+- **Dashboard:** View relevant project and application information.
+- **Access Control:** Protect backend routes using authentication and authorization.
+
+## Tech Stack
+
+## Frontend
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- React.js
+
+## Backend
+- Node.js
+- Express.js
+
+## Database
+- MySQL
+
+## Authentication & Security
+- JSON Web Tokens (JWT)
+- Protected Routes
+- Role-Based Authorization
+
+## Development Tools
+- Visual Studio Code
+- Thunder Client
+- Git & GitHub
+
+## Project Structure
+CAMPUS COLLAB/
+│
+├── Frontend/
+│   └── src/
+│
+└── Backend/
+    ├── controllers/
+    ├── models/
+    ├── routes/
+    ├── middleware/
+    └── config/
+
+## Core Features
+
+### User Authentication
+- Student registration and login.
+- JWT-based authentication.
+- Secure access to protected routes.
+
+### Student Profile Management
+- Create and manage student profiles.
+- Check profile completion status.
+- Store student information.
+
+### Project Management
+- Create new projects.
+- Explore available projects.
+- View detailed project information.
+- Manage projects created by the logged-in student.
+
+### Project Application System
+- Apply to available projects.
+- Prevent duplicate applications.
+- View submitted applications.
+- Track application status.
+
+### Application Management
+- Project owners can view applications for their projects.
+- Accept or reject student applications.
+- Manage project team members.
+
+### Student Dashboard
+- View personal project information.
+- Track owned projects.
+- View application statistics.
+- Access application and team-related sections.
+
+## Installation & Setup
+
+### 1. Clone the Repository
+
+git clone https://github.com/naveen-teja2006/CampusCollab
+
+### 2. Navigate to the Project
+
+cd CAMPUS-COLLAB
+
+### 3. Setup Backend
+
+cd Backend
+npm install
+
+### 4. Configure Environment Variables
+
+Create a `.env` file inside the Backend directory.
+
+PORT=3000
+DB_HOST=localhost
+DB_USER=your_database_username
+DB_PASSWORD=your_database_password
+DB_NAME=campus_collab
+JWT_SECRET=your_jwt_secret
+
+### 5. Start Backend Server
+
+npm start
+
+### 6. Setup Frontend
+
+Open another terminal:
+
+cd Frontend
+npm install
+npm run dev
+
+### 7. Open the Application
+
+Open the local URL displayed by your frontend development server in your browser.
+
+

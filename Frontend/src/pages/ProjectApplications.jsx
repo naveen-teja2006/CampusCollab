@@ -54,6 +54,8 @@ function ProjectApplications() {
     }, [navigate]);
 
     // Fetch project and applications
+    // useCallback() is a react hook used to prevent the functions
+    // between renders
     const fetchApplications = useCallback(async (showLoader = true) => {
         const config = getConfig();
 
