@@ -6,6 +6,7 @@ function SignIn() {
   let [formData, setFormData] = useState({ email: "", password: "" });
   let { email, password } = formData;
   let [message, setMessage] = useState("");
+  let [loader, setLoader] = React.useState(false);
   let navigate = useNavigate();
   // Run Function On Submit Button
   let handleSubmit = async (e) => {
@@ -21,6 +22,7 @@ function SignIn() {
   async function checkUser(formData) {
     try {
       // POST The Form Data To The Backend
+      setLoader(true);
       let response = await fetch("https://campus-collab-backend-gtph.onrender.com/api/signin", {
         method: "POST",
         headers: {
@@ -55,6 +57,9 @@ function SignIn() {
       setMessage(error.message);
       return;
     }
+    finally {
+      setLoader(false);
+    }
   }
   return (
     <>
@@ -72,7 +77,12 @@ function SignIn() {
               name="password" id="password"
               onChange={(e) => setFormData({ ...formData, [e.target.name]: e.target.value })} />
           </div>
-          <button type="submit" className='sign-In-Btn'>Sign In</button>
+          <button type="submit" disabled={loader}>
+            {loader ? (
+              <>
+                <span className="spinner"></span>
+              </>) : <span className='sign-In-Btn'>Register</span>}
+          </button>
           <span className='register-here-link'>Or Don't Have Account ? <Link to="/register">Register Here</Link></span>
           {message.length > 0 && (
             <div className="error-message">

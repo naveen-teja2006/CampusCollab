@@ -67,13 +67,6 @@ function Register() {
             <input type="password" placeholder="Enter Your Password Here..." value={formData.password} name="password" id="password" onChange={(e) =>
               setFormData({ ...formData, [e.target.name]: e.target.value })} />
           </div>
-          {/* <button type="submit" disabled={loader}>
-            {loader ? (
-              <>
-                <span className="spinner"></span> <span> Sending Mail...</span>
-              </>
-            ) : "Send Mail"}
-          </button> */}
           <button type="submit" disabled={loader}>
             {loader ? (
               <>
