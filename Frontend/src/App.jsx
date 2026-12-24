@@ -16,6 +16,7 @@ import MyProjects from "./pages/MyProjects";
 import MyApplications from "./pages/MyApplications";
 import ProjectApplications from "./pages/ProjectApplications";
 import TeamMembers from "./pages/TeamMembers.jsx";
+import EditProfile from "./pages/EditProfile.jsx";
 let root = ReactDOM.createRoot(document.getElementById("root"));
 function App() {
   // For setting timeout for the splash screen
@@ -55,6 +56,7 @@ function App() {
               path="/teammembers"
               element={<TeamMembers />}
             />
+            <Route path="/profile/edit" element={<EditProfile />}></Route>
           </Routes>
         </div>
       </div>

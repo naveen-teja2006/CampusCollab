@@ -55,7 +55,7 @@ function Dashboard() {
                 navigate("/signin");
                 return;
             }
-
+            // Headers for all API'S
             const config = {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -764,7 +764,7 @@ function Dashboard() {
                         <button
                             className="action-item"
                             onClick={() =>
-                                handleNavigation("/profile/me")
+                                handleNavigation("/profile/edit")
                             }
                         >
                             <div className="action-icon">
@@ -793,22 +793,3 @@ function Dashboard() {
 }
 
 export default Dashboard;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

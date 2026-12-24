@@ -6,4 +6,6 @@ let router = express.Router();
 router.post("/",authenticateToken,profileController.createProfile);
 // For user profile retrieval
 router.get("/me",authenticateToken,profileController.getProfile);
+// For user profile updation
+router.put("/edit",authenticateToken,profileController.updateProfile);
 module.exports = router;

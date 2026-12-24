@@ -86,3 +86,32 @@ exports.getMyProjects = async (userId) => {
         throw error;
     }
 };
+
+
+exports.updateProfile = async (userId, profileData) => {
+    try {
+        const sql = `UPDATE student_profiles 
+        SET
+        college_name = ?,
+        department = ?,
+        academic_year = ?,
+        bio = ?,
+        github_url = ?,
+        linkedin_url = ?
+        WHERE user_id = ?`;
+        const [result] = await db.query(sql, [
+            profileData.college_name,
+            profileData.department,
+            profileData.academic_year,
+            profileData.bio,
+            profileData.github_url,
+            profileData.linkedin_url,
+            userId
+        ]);
+        return result;
+    }
+    catch(error){
+        console.log("Error in profile Model in updating");
+        throw error;
+    }
+};
