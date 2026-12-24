@@ -74,7 +74,9 @@ function Register() {
               </>) : <span className='sign-In-Btn'>Register</span>}
           </button>
           <span className='register-here-link'>Or If You Have An Account ? <Link to="/signin">Sign In</Link></span>
-          <h3 className='error-message'>{error}</h3>
+          {error && (
+            <p className="error-message">{error}</p>
+          )}
         </form>
       </div>
     </>

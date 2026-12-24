@@ -192,7 +192,7 @@ function MyProfile() {
                                     rel="noreferrer"
                                     className="social-link"
                                 >
-                                    
+
                                     GitHub
                                     <ExternalLink size={15} />
                                 </a>
@@ -213,7 +213,12 @@ function MyProfile() {
                             ) : (
                                 <p>LinkedIn link not added.</p>
                             )}
-
+                            <button
+                                className="update-profile-btn"
+                                onClick={() => navigate("/profile/edit")}
+                            >
+                                Update Profile
+                            </button>
                         </div>
 
                     </div>
