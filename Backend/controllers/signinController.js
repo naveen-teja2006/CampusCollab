@@ -11,37 +11,6 @@ dotenv.config();
 
 // Initialize Resend
 const resend = new Resend(process.env.RESEND_API_KEY);
-// Send otp's to user mail
-await resend.emails.send({
-    from: "Campus Collab <onboarding@resend.dev>",
-    to: email,
-    subject: "Your Campus Collab OTP",
-    html: `
-        <h2>Campus Collab Verification</h2>
-        <p>Your OTP is:</p>
-        <h1>${otp}</h1>
-        <p>This OTP is valid for 5 minutes.</p>
-    `
-});
-// Transporter verification 
-transporter.verify((error, success) => {
-    if (error) {
-        console.log("Email configuration error:", error);
-    } else {
-        console.log("Gmail transporter is ready!");
-    }
-});
-// Temporary requirement
-console.log("Email loaded:", Boolean(process.env.EMAIL_USER));
-console.log("Email:", process.env.EMAIL_USER);
-console.log(
-    "App password loaded:",
-    Boolean(process.env.EMAIL_APP_PASSWORD)
-);
-console.log(
-    "App password length:",
-    process.env.EMAIL_APP_PASSWORD?.replace(/\s/g, "").length
-);
 // Get the user by email
 exports.getAllUsers = async (req, res) => {
     try {
@@ -135,12 +104,12 @@ exports.sendOtp = async (req, res) => {
         await signInModel.createOtp(user.id, otpHash);
 
         // Send OTP through Resend
-        try {
-            const { data, error } = await resend.emails.send({
-                from: "Campus Collab <onboarding@resend.dev>",
-                to: [user.email],
-                subject: "Campus Collab - Login OTP",
-                html: `
+try {
+    const { data, error } = await resend.emails.send({
+        from: "Campus Collab <onboarding@resend.dev>",
+        to: [user.email],
+        subject: "Campus Collab - Login OTP",
+        html: `
             <div style="font-family: Arial, sans-serif;">
                 <h2>Campus Collab Verification</h2>
                 <p>Your login OTP is:</p>
@@ -149,24 +118,24 @@ exports.sendOtp = async (req, res) => {
                 <p>Please do not share this OTP with anyone.</p>
             </div>
         `
-            });
+    });
 
-            if (error) {
-                throw error;
-            }
+    if (error) {
+        throw error;
+    }
 
-            console.log("OTP email sent successfully:", data?.id);
+    console.log("OTP email sent successfully:", data?.id);
 
-        } catch (emailError) {
-            console.error("Resend email error:", emailError);
+} catch (emailError) {
+    console.error("Resend email error:", emailError);
 
-            // Invalidate OTP if email delivery fails
-            await signInModel.invalidateLatestOtp(user.id);
+    // Invalidate OTP if email delivery fails
+    await signInModel.invalidateLatestOtp(user.id);
 
-            return res.status(500).json({
-                message: "Unable to send OTP. Please try again."
-            });
-        }
+    return res.status(500).json({
+        message: "Unable to send OTP. Please try again."
+    });
+}
 
         return res.status(200).json({
             message: "If the account exists, an OTP will be sent."
