@@ -1,21 +1,27 @@
-let signInModel = require("../models/signInModel.js");
-let profileModel = require("../models/profileModel.js");
+const signInModel = require("../models/signInModel.js");
+const profileModel = require("../models/profileModel.js");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-let dotenv = require("dotenv");
-// For otp's
+const dotenv = require("dotenv");
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
+
+// Load environment variables first
 dotenv.config();
+
+// Initialize Resend
+const resend = new Resend(process.env.RESEND_API_KEY);
 // Send otp's to user mail
-const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false,
-    auth: {
-        user: process.env.EMAIL_USER?.trim(),
-        pass: process.env.EMAIL_APP_PASSWORD?.replace(/\s/g, "")
-    }
+await resend.emails.send({
+    from: "Campus Collab <onboarding@resend.dev>",
+    to: email,
+    subject: "Your Campus Collab OTP",
+    html: `
+        <h2>Campus Collab Verification</h2>
+        <p>Your OTP is:</p>
+        <h1>${otp}</h1>
+        <p>This OTP is valid for 5 minutes.</p>
+    `
 });
 // Transporter verification 
 transporter.verify((error, success) => {
@@ -128,18 +134,33 @@ exports.sendOtp = async (req, res) => {
         // Save OTP in database
         await signInModel.createOtp(user.id, otpHash);
 
-        // Send OTP through email
+        // Send OTP through Resend
         try {
-            await transporter.sendMail({
-                from: process.env.EMAIL_USER,
-                to: user.email,
+            const { data, error } = await resend.emails.send({
+                from: "Campus Collab <onboarding@resend.dev>",
+                to: [user.email],
                 subject: "Campus Collab - Login OTP",
-                text: `Your Campus Collab login OTP is ${otp}. It expires in 5 minutes.`
+                html: `
+            <div style="font-family: Arial, sans-serif;">
+                <h2>Campus Collab Verification</h2>
+                <p>Your login OTP is:</p>
+                <h1 style="letter-spacing: 5px;">${otp}</h1>
+                <p>This OTP expires in 5 minutes.</p>
+                <p>Please do not share this OTP with anyone.</p>
+            </div>
+        `
             });
-        } catch (emailError) {
-            console.error("Email sending failed:", emailError);
 
-            // Invalidate the OTP if email delivery fails
+            if (error) {
+                throw error;
+            }
+
+            console.log("OTP email sent successfully:", data?.id);
+
+        } catch (emailError) {
+            console.error("Resend email error:", emailError);
+
+            // Invalidate OTP if email delivery fails
             await signInModel.invalidateLatestOtp(user.id);
 
             return res.status(500).json({
