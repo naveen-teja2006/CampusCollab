@@ -1,5 +1,5 @@
 
-/* ===== Main Background ===== */
+/* Main Background  */
 
 .login-container {
     min-height: 100vh;
@@ -50,7 +50,7 @@
     pointer-events: none;
 }
 
-/* ===== Login Card ===== */
+/* Login Card  */
 
 .login-form {
     position: relative;
@@ -95,7 +95,7 @@
         0 0 40px rgba(109, 40, 217, 0.18);
 }
 
-/* ===== Heading ===== */
+/* Heading  */
 
 .legend {
     text-align: center;
@@ -106,7 +106,7 @@
     margin-bottom: 8px;
 }
 
-/* ===== Form Groups ===== */
+/* Form Groups  */
 
 .form-group {
     display: flex;
@@ -121,7 +121,7 @@
     font-weight: 600;
 }
 
-/* ===== Input Fields ===== */
+/* Input Fields */
 
 .login-form input {
     width: 100%;
@@ -157,7 +157,7 @@
         0 0 18px rgba(139, 92, 246, 0.10);
 }
 
-/* ===== Login Button ===== */
+/* Login Button  */
 
 .login-form button {
     width: 100%;
@@ -205,7 +205,7 @@
     transform: scale(0.98);
 }
 
-/* ===== Register Link ===== */
+/* Register Link */
 
 .register-here-link {
     text-align: center;
@@ -238,7 +238,7 @@
     }
 }
 
-/* ===== Mobile ===== */
+/* Mobile */
 
 @media (max-width: 480px) {
     .login-container {
@@ -261,7 +261,7 @@
     }
 }
 
-/* ===== Accessibility ===== */
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
     .login-form,
@@ -322,4 +322,33 @@
     to {
         transform: rotate(360deg);
     }
+}
+
+.login-options {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.login-options button {
+  flex: 1;
+  padding: 12px 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: white;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.login-options button.active-login {
+  background-color: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.login-options button:hover {
+  border-color: #2563eb;
 }

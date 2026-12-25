@@ -3,14 +3,47 @@ let profileModel = require("../models/profileModel.js");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 let dotenv = require("dotenv");
+// For otp's
+const crypto = require("crypto");
+const nodemailer = require("nodemailer");
 dotenv.config();
+// Send otp's to user mail
+const transporter = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 587,
+    secure: false,
+    auth: {
+        user: process.env.EMAIL_USER?.trim(),
+        pass: process.env.EMAIL_APP_PASSWORD?.replace(/\s/g, "")
+    }
+});
+// Transporter verification 
+transporter.verify((error, success) => {
+    if (error) {
+        console.log("Email configuration error:", error);
+    } else {
+        console.log("Gmail transporter is ready!");
+    }
+});
+// Temporary requirement
+console.log("Email loaded:", Boolean(process.env.EMAIL_USER));
+console.log("Email:", process.env.EMAIL_USER);
+console.log(
+    "App password loaded:",
+    Boolean(process.env.EMAIL_APP_PASSWORD)
+);
+console.log(
+    "App password length:",
+    process.env.EMAIL_APP_PASSWORD?.replace(/\s/g, "").length
+);
+// Get the user by email
 exports.getAllUsers = async (req, res) => {
     try {
         let { email, password } = req.body;
         let results = await signInModel.getAllUsers(email);
 
         // 1. Check if email and password are provided
-        if(!email || !password){
+        if (!email || !password) {
             res.status(400).json({ message: "Provide Email and Password" });
             return;
         }
@@ -35,14 +68,14 @@ exports.getAllUsers = async (req, res) => {
         let token = jwt.sign({
             userId: user.id,
             email: user.email,
-            username:user.username
+            username: user.username
         },
             process.env.JWT_SECRET,
             {
                 expiresIn: "1h"
             }
         )
-        console.log("TOKEN IS IN SIGNIN",token)
+        console.log("TOKEN IS IN SIGNIN", token)
         // 6.Successfull signin
         return res.status(200).json({
             message: "Login Successful",
@@ -59,6 +92,168 @@ exports.getAllUsers = async (req, res) => {
 
     // 7.Server Error
     catch (error) {
-        return res.status(500).json({ error : "Server Error" });
+        return res.status(500).json({ error: "Server Error" });
     }
 }
+
+// Send OTP 
+exports.sendOtp = async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        if (!email) {
+            return res.status(400).json({
+                message: "Email is required"
+            });
+        }
+
+        const user = await signInModel.findUserByEmail(email);
+
+        // Don't reveal whether an account exists
+        if (!user) {
+            return res.status(200).json({
+                message: "If the account exists, an OTP will be sent."
+            });
+        }
+
+        // Generate six-digit OTP
+        const otp = crypto.randomInt(100000, 1000000).toString();
+
+        // Hash OTP
+        const otpHash = crypto
+            .createHmac("sha256", process.env.OTP_SECRET)
+            .update(otp)
+            .digest("hex");
+
+        // Save OTP in database
+        await signInModel.createOtp(user.id, otpHash);
+
+        // Send OTP through email
+        try {
+            await transporter.sendMail({
+                from: process.env.EMAIL_USER,
+                to: user.email,
+                subject: "Campus Collab - Login OTP",
+                text: `Your Campus Collab login OTP is ${otp}. It expires in 5 minutes.`
+            });
+        } catch (emailError) {
+            console.error("Email sending failed:", emailError);
+
+            // Invalidate the OTP if email delivery fails
+            await signInModel.invalidateLatestOtp(user.id);
+
+            return res.status(500).json({
+                message: "Unable to send OTP. Please try again."
+            });
+        }
+
+        return res.status(200).json({
+            message: "If the account exists, an OTP will be sent."
+        });
+
+    } catch (error) {
+        console.error("Send OTP Error:", error);
+
+        return res.status(500).json({
+            message: "Server Error"
+        });
+    }
+};
+
+exports.verifyOtp = async (req, res) => {
+    try {
+        const { email, otp } = req.body;
+
+        if (!email || !otp) {
+            return res.status(400).json({
+                message: "Email and OTP are required"
+            });
+        }
+
+        if (!/^\d{6}$/.test(String(otp))) {
+            return res.status(400).json({
+                message: "Invalid OTP format"
+            });
+        }
+
+        const user = await signInModel.findUserByEmail(email);
+
+        if (!user) {
+            return res.status(401).json({
+                message: "Invalid or expired OTP"
+            });
+        }
+
+        const savedOtp = await signInModel.getLatestOtp(user.id);
+
+        if (
+            !savedOtp ||
+            savedOtp.used ||
+            !savedOtp.is_valid ||
+            savedOtp.attempts >= 5
+        ) {
+            return res.status(401).json({
+                message: "Invalid or expired OTP"
+            });
+        }
+
+        const otpHash = crypto
+            .createHmac("sha256", process.env.OTP_SECRET)
+            .update(String(otp))
+            .digest("hex");
+
+        // Incorrect OTP
+        if (otpHash !== savedOtp.otp_hash) {
+            await signInModel.incrementOtpAttempts(savedOtp.id);
+
+            return res.status(401).json({
+                message: "Invalid or expired OTP"
+            });
+        }
+
+        // Consume OTP exactly once
+        const isConsumed = await signInModel.consumeOtp(
+            savedOtp.id,
+            otpHash
+        );
+
+        if (!isConsumed) {
+            return res.status(401).json({
+                message: "Invalid or expired OTP"
+            });
+        }
+
+        const isProfileCompleted = await profileModel.checkProfile(user.id);
+
+        // Generate JWT
+        const token = jwt.sign(
+            {
+                userId: user.id,
+                email: user.email,
+                username: user.username
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "1h"
+            }
+        );
+
+        return res.status(200).json({
+            message: "Login Successful",
+            token,
+            user: {
+                id: user.id,
+                username: user.username,
+                email: user.email,
+                profileCompleted: isProfileCompleted
+            }
+        });
+
+    } catch (error) {
+        console.error("Verify OTP Error:", error);
+
+        return res.status(500).json({
+            message: "Server Error"
+        });
+    }
+};
